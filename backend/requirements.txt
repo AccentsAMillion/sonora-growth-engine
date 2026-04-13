@@ -1,0 +1,34 @@
+# Sonora Dell UDS — Python Dependencies
+# =======================================
+# Install with: pip install -r requirements.txt
+#
+# Core runtime requires only flask + openai.
+# All other dependencies enable optional integrations.
+
+# ── Web Framework ─────────────────────────────────────────────────────────────
+flask>=3.0.0
+flask-cors>=4.0.0
+
+# ── AI / LLM ─────────────────────────────────────────────────────────────────
+openai>=1.30.0              # Chat completions, TTS (nova voice), Whisper transcription
+
+# ── Environment Configuration ─────────────────────────────────────────────────
+python-dotenv>=1.0.0        # Loads .env files for local development
+
+# ── HTTP Client (for ServiceNow, Dataloop, PowerScale API calls) ───────────────
+requests>=2.31.0
+
+# ── SMS (Twilio — optional, graceful fallback if missing) ─────────────────────
+twilio>=8.0.0
+
+# ── Background Scheduler (workflow engine — ticket escalation, alerts) ─────────
+apscheduler>=3.10.0
+
+# ── Production WSGI Server ────────────────────────────────────────────────────
+gunicorn>=21.2.0
+
+# ── SQLite — built-in with Python, no install needed ─────────────────────────
+# sqlite3 is part of the Python standard library
+
+# ── Optional: Platform LLM API (TTS/transcription fallback) ──────────────────
+# pplx-python-sdk  # Install if using the Perplexity platform proxy for TTS/STT
